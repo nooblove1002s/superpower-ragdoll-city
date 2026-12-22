@@ -5,6 +5,7 @@ local DialogueCatalog = require(ReplicatedStorage:WaitForChild("Shared"):WaitFor
 local remote = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("DialogueEvent")
 
 local sessions = {}
+local canTalk
 local function attachPrompt(npc)
 	if not npc:IsA("Model") then return end
 	local root = npc:FindFirstChild("HumanoidRootPart") or npc.PrimaryPart
@@ -51,7 +52,7 @@ local function getNpc(npcId)
 	return nil
 end
 
-local function canTalk(player, npc)
+canTalk = function(player, npc)
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	local npcRoot = npc and (npc:FindFirstChild("HumanoidRootPart") or npc.PrimaryPart)
