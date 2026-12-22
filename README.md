@@ -1,47 +1,47 @@
 # Superpower Ragdoll City
 
-A Roblox superhero and supervillain physics sandbox built with Luau.
+A superhero sandbox project with a Roblox/Luau track and a separate browser-playable prototype.
 
-## Development status
+## Play in a browser
 
-The repository contains the initial project foundation plus a first procedural city-block pass. The generated city includes four distinct multi-storey buildings, exterior architectural details, furnished sample interiors, an elevator-shaft/cabin assembly, stair flights, roads, sidewalks, a civic plaza, street furniture, and twelve ambient citizens with dialogue prompts and basic wandering.
+The browser prototype is published with GitHub Pages:
 
-**Important:** this is source code committed to GitHub, not a published Roblox experience. The generated scene has not yet been run or visually tested in Roblox Studio. Some architecture and NPC behavior will need in-Studio adjustment after the first import.
+**https://nooblove1002s.github.io/superpower-ragdoll-city/**
 
-## Tooling
+It is an early 3D city slice designed for desktop and mobile browsers. On mobile, use the on-screen joystick, Jump, Pulse, and Talk controls. On desktop, use WASD or arrow keys, Space to jump, E to talk, and Q for Pulse. Walk near a citizen to open a conversation. The dialogue window can be dragged by its header.
+
+## Browser prototype status
+
+- Three-dimensional modern American downtown block with four multi-storey buildings.
+- Office, apartment, hotel, and shopping architecture with window grids, signs, roof equipment, and sample furnishings.
+- Roads, sidewalks, civic plaza, fountain, trees, benches, and street lighting.
+- Twelve citizens with distinct names/roles, proximity conversations, randomized replies, and simple ambient movement.
+- Mobile touch joystick and action buttons, desktop keyboard controls, and draggable dialogue panel.
+- Pulse currently provides a visual ability effect only; it is not a combat or destruction system yet.
+
+This is an early playable prototype, not the finished full game. It has not been tested across a range of real devices, and its procedural character/building models are placeholders that will be refined.
+
+## Roblox project
+
+The `src/` folder remains the separate Roblox Studio / Rojo Luau project.
+
+### Tooling
 
 - Roblox Studio
 - [Rojo](https://rojo.space/) for syncing source files into Studio
 - Luau
 
-## Project layout
+### Project layout
 
-- `src/server` — server-owned setup, city generation, NPCs, and gameplay systems
+- `src/server` — server-owned setup, procedural Roblox city generation, NPCs, and gameplay systems
 - `src/client` — player controls and client interface
 - `src/shared` — configuration and shared modules
 
-## Current city pass
-
-- Modern American downtown palette: concrete, glass, brick-like warm neutrals, wood, and muted metal.
-- Four building types: office, apartment, hotel, and retail.
-- Repeated floor bands, framed windows, roof parapets, rooftop HVAC, entrance canopies, storefront signs, and lobby furniture.
-- Sample office desks with monitors, meeting furniture, apartment bed/sofa pieces, retail shelving, and lobby seating.
-- Twelve talkable citizens with role/name attributes and low-frequency pathfinding wandering.
-- No unverified catalog asset IDs are required for the generated geometry.
-
-## Next milestones
-
-1. Test and refine the generated city in Roblox Studio, including collision, scale, pathfinding, and visual quality.
-2. Expand building interiors into distinct, complete floor layouts and improve elevator/stair navigation.
-3. Add hero/villain summoning and character customization.
-4. Wire server-authoritative combat, chargeable punches, ragdoll reactions, and non-graphic impact feedback.
-5. Add material-aware environmental destruction and optimize for PC and mobile.
-
-## Important design rules
+## Design direction
 
 - Modern, believable American city; no cyberpunk/neon aesthetic.
 - Buildings should have real floors and furnished interiors, not empty shells.
 - NPCs and summoned characters must actually spawn and behave.
 - PC and mobile controls are both required.
 - Destruction must be material-aware and performance-conscious.
-- Do not mark a feature complete until it has been tested in Roblox Studio.
+- Do not mark a feature complete until it has been tested in its target runtime.
