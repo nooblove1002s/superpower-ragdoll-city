@@ -206,12 +206,26 @@ local function makeBuilding(parent, spec)
 
     part(model, "Foundation", Vector3.new(width + 2, 2, depth + 2),
         CFrame.new(x, 1, z), Color3.fromRGB(91, 91, 86), Enum.Material.Concrete)
-    part(model, "BuildingCore", Vector3.new(width, totalHeight, depth),
-        CFrame.new(x, totalHeight/2 + 2, z), palette.wall, Enum.Material.Concrete)
+    -- Hollow structural shell: floor slabs and perimeter walls leave usable interior space.
+    for floor = 0, floors do
+        part(model, "ConcreteFloorSlab", Vector3.new(width, 0.8, depth),
+            CFrame.new(x, 2 + floor*floorHeight, z), palette.roof, Enum.Material.Concrete)
+    end
+    part(model, "RearExteriorWall", Vector3.new(width, totalHeight, 1),
+        CFrame.new(x, totalHeight/2 + 2, z - depth/2), palette.wall, Enum.Material.Concrete)
+    part(model, "LeftExteriorWall", Vector3.new(1, totalHeight, depth),
+        CFrame.new(x - width/2, totalHeight/2 + 2, z), palette.wall, Enum.Material.Concrete)
+    part(model, "RightExteriorWall", Vector3.new(1, totalHeight, depth),
+        CFrame.new(x + width/2, totalHeight/2 + 2, z), palette.wall, Enum.Material.Concrete)
+    -- Front is deliberately open around the glazing and entrance so the lobby is reachable.
+    for _, dx in ipairs({-width/2 + 0.5, width/2 - 0.5}) do
+        part(model, "FrontFacadePier", Vector3.new(1, totalHeight, 1),
+            CFrame.new(x + dx, totalHeight/2 + 2, z + depth/2), palette.trim, Enum.Material.Concrete)
+    end
+    part(model, "GroundFloorFacadeHeader", Vector3.new(width, 1.2, 1),
+        CFrame.new(x, 13, z + depth/2), palette.trim, Enum.Material.Concrete)
 
     -- Ground-floor storefront/lobby glazing and a proper entrance canopy.
-    part(model, "GroundFloorFacade", Vector3.new(width + 0.25, 10.5, 0.5),
-        CFrame.new(x, 7.25, z + depth/2), palette.trim, Enum.Material.Concrete)
     for i = -2, 2 do
         local wx = x + i*(width/5)
         addWindow(model, CFrame.new(wx, 7.1, z + depth/2 + 0.34), width/6.4, 7.5,
@@ -481,7 +495,6 @@ local function makeCitizen(index, position)
     humanoid.Health = 100
     humanoid.Parent = model
     model.PrimaryPart = root
-    model:PivotTo(CFrame.new(position))
     CollectionService:AddTag(model, "TalkableNPC")
     return model
 end
