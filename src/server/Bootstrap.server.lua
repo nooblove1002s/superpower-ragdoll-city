@@ -15,6 +15,7 @@ local remoteNames = {
     "DialogueEvent",
     "CombatRequest",
     "CharacterCustomizationRequest",
+    "CombatFeedback",
 }
 
 for _, remoteName in ipairs(remoteNames) do
