@@ -34,7 +34,7 @@ local function attachPrompt(npc)
 	end)
 end
 
-local npcFolder = workspace:FindFirstChild("NPCs")
+local npcFolder = workspace:WaitForChild("NPCs", 30)
 if npcFolder then
 	for _, npc in ipairs(npcFolder:GetChildren()) do attachPrompt(npc) end
 	npcFolder.ChildAdded:Connect(function(npc) task.defer(attachPrompt, npc) end)
