@@ -5,6 +5,40 @@ local DialogueCatalog = require(ReplicatedStorage:WaitForChild("Shared"):WaitFor
 local remote = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("DialogueEvent")
 
 local sessions = {}
+local function attachPrompt(npc)
+	if not npc:IsA("Model") then return end
+	local root = npc:FindFirstChild("HumanoidRootPart") or npc.PrimaryPart
+	if not root or root:FindFirstChild("TalkPrompt") then return end
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.Name = "TalkPrompt"
+	prompt.ActionText = "Talk"
+	prompt.ObjectText = npc:GetAttribute("DisplayName") or npc.Name
+	prompt.KeyboardKeyCode = Enum.KeyCode.E
+	prompt.GamepadKeyCode = Enum.KeyCode.ButtonX
+	prompt.HoldDuration = 0
+	prompt.MaxActivationDistance = 12
+	prompt.RequiresLineOfSight = false
+	prompt.Parent = root
+	prompt.Triggered:Connect(function(player)
+		if not canTalk(player, npc) then return end
+		local npcId = npc:GetAttribute("DialogueId")
+		if type(npcId) ~= "string" then return end
+		local role = npc:GetAttribute("Role") or "Civilian"
+		sessions[player] = { npcId = npcId, mode = "Quick", openedAt = os.clock() }
+		remote:FireClient(player, "open", {
+			npcId = npcId, role = role,
+			name = npc:GetAttribute("DisplayName") or npc.Name,
+			lines = DialogueCatalog.Get(role, "Quick"),
+		})
+	end)
+end
+
+local npcFolder = workspace:FindFirstChild("NPCs")
+if npcFolder then
+	for _, npc in ipairs(npcFolder:GetChildren()) do attachPrompt(npc) end
+	npcFolder.ChildAdded:Connect(function(npc) task.defer(attachPrompt, npc) end)
+end
+
 local lastRequest = {}
 
 local function getNpc(npcId)
